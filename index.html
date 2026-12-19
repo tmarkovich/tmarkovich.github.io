@@ -10,10 +10,12 @@ permalink: /
   <a href="{{ '/about/' | relative_url }}">More about me</a>.
 </p>
 
+{% assign listed_posts = site.posts | where_exp: "post", "post.unlisted != true" %}
+
 <h2>Recent posts</h2>
 
 <ul class="blog-posts">
-  {% for post in site.posts limit: 6 %}
+  {% for post in listed_posts limit: 6 %}
   <li>
     <span class="post-date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time></span>
     <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
@@ -22,7 +24,7 @@ permalink: /
 </ul>
 
 <p>
-  <a href="{{ '/archive/' | relative_url }}">All {{ site.posts | size }} posts</a>
+  <a href="{{ '/archive/' | relative_url }}">All {{ listed_posts | size }} posts</a>
   &middot; <a href="{{ '/categories/' | relative_url }}">by section</a>
   &middot; <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
 </p>

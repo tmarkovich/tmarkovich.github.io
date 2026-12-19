@@ -5,7 +5,8 @@ permalink: /archive/
 ---
 
 {% assign current_year = "" %}
-{% for post in site.posts %}
+{% assign listed_posts = site.posts | where_exp: "post", "post.unlisted != true" %}
+{% for post in listed_posts %}
   {% capture year %}{{ post.date | date: '%Y' }}{% endcapture %}
   {% if year != current_year %}
     {% unless forloop.first %}

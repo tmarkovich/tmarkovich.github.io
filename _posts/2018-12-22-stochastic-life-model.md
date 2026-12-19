@@ -3,6 +3,7 @@ layout: post
 title: "Modeling Life Outcomes with Stochastic Methods"
 category: engineering
 comments: true
+unlisted: true
 ---
 ## Introduction
 My wife and I got married a little less than a year ago, and we're starting to

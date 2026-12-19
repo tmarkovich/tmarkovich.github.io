@@ -3,6 +3,7 @@ layout: post
 title: "Croissants and Macarons"
 category: notes
 comments: true
+unlisted: true
 ---
 
 Not all problems in life can be solved by machine learning. Sometimes you want
